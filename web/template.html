@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>明天，请不要忘记我</title>
+<meta name="claude:search" content="《明天，请不要忘记我》网页视觉小说（Galgame）。点击推进剧情、做选择，进度保存在本机。海边小镇的校园夏日故事。">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%}
+body{font-family:"Songti SC","Noto Serif CJK SC",serif;background:#10243a;color:#f3f7f6}
+#g{height:100%;max-width:560px;margin:auto;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:linear-gradient(var(--a,#24507a),var(--b,#8ec3c9))}
+header{flex-direction:column;gap:6px;display:flex;justify-content:space-between;padding:10px 12px;font-size:13px;z-index:2;text-shadow:0 1px 4px #000a}
+button{font:inherit;color:inherit;background:#10243acc;border:1px solid #ffffff66;border-radius:4px;padding:6px 10px}
+#st{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:12px;position:relative;z-index:1}
+.ch{display:flex;flex-direction:column;align-items:center;font-size:12px;text-shadow:0 1px 3px #000}
+.hd{width:64px;height:72px;border-radius:50% 50% 42% 42%;background:#f6dccb;border:12px solid var(--h);border-bottom-width:0;box-sizing:content-box}
+.bd{width:108px;height:110px;border-radius:44px 44px 0 0;background:#f4f7fa;border-top:14px solid var(--h);color:#10243a;text-shadow:none;text-align:center;padding:30px 4px}
+#box{min-height:220px;max-height:45%;overflow:auto;background:#0d1d30e8;border-top:2px solid #e8c78a;padding:14px 18px;font-size:17px;line-height:1.85;white-space:pre-wrap;z-index:2}
+#nm{color:#e8c78a;font-weight:bold}
+header span:last-child{display:flex;gap:4px}header button{flex:1;padding:6px 2px}button.on{background:#e8c78a;color:#10243a;text-shadow:none}#sc{position:absolute;inset:0;width:100%;height:100%}header{position:relative}.ch svg{width:100%;height:auto;display:block}.ch{flex:1;max-width:170px;min-width:0}#ov{position:absolute;inset:0;z-index:5;background:#0d1d30ee;display:none;flex-direction:column;justify-content:center;gap:14px;padding:24px;overflow:auto}
+#ov button{padding:14px;text-align:left;line-height:1.6}h1{font-size:28px;text-align:center}
+</style></head><body><div id="g"><div id="sc"></div>
+<header><span id="info"></span><span><button id="au">自动</button><button id="sk">快进</button><button id="snd">声音开</button><button id="lg">回顾</button><button id="mn">菜单</button></span></header>
+<div id="st"></div><div id="box" tabindex="0"><div id="nm"></div><div id="tx"></div></div><div id="ov"></div></div>
+<script>
+var D=__DATA__;
+var C={'澪':'#5a3a2e','阳菜':'#e07a30','雪乃':'#a9bfe0','纱夜':'#b79be0','木下':'#777'};
+var R={'1':'澪','2':'阳菜','3':'雪乃','4':'纱夜'};
+var s,log=[],K='shiosai1';
+function $(i){return document.getElementById(i)}
+function fresh(){return{i:0,c:{},v:{},p:[],t:'',b:'',ch:''}}
+function save(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function val(w,k){return s.v[w+k]||0}
+function route(){var ok=function(n){var w=R[n];return val(w,'AFFECTION')>=3&&val(w,'TRUST')>=3&&(n!='4'||(val('','HONESTY')+val(w,'HONESTY')>=1&&val('','MEMORY')+val(w,'MEMORY')>=1))};
+var p={A:'1',B:'2',C:'3',D:'4'}[s.c['11-1']];if(!p)return'5';if(ok(p))return p;
+return['1','2','3','4'].filter(ok)[0]||'5'}
+var U='shiosaiU';function un(){try{return JSON.parse(localStorage.getItem(U))||{}}catch(e){return{}}}
+function unlock(k){var u=un();u[k]=1;try{localStorage.setItem(U,JSON.stringify(u))}catch(e){}}
+function at_(k){for(var i=0;i<D.length;i++)if(D[i][0]=='start'&&D[i][1]==k)return i+1}
+function ending(){var w=R[s.r],a=val(w,'AFFECTION'),t=val(w,'TRUST'),h=val('','HONESTY');if(h<=1||a<5||t<5)return'BE';return a>=8&&t>=8&&h>=4&&(s.r!='4'||val('','MEMORY')>=2)?'HE':'NE'}
+function pass(g){if(!g)return true;if(g[0]=='E')return ending()==g[1];if(g[0]=='R')return route()==g[1];if(g[0].charAt(0)=='!')return s.c[g[0].slice(1)]!=g[1];return s.c[g[0]]==g[1]}
+function scene(){var b=s.b,c=['#2f6f9f','#a9d6d2'];
+if(/Night|Firework/i.test(b))c=['#0a1230','#34406e'];else if(/Evening|Sunset|Dusk/i.test(b))c=['#43406e','#e0926a'];else if(/Rain/i.test(b))c=['#3a4a5a','#7d8f99'];else if(/Morning/i.test(b))c=['#4a8fc0','#f0d9b0'];else if(/Cinema|Room|Cafe|Library|Genkan/i.test(b))c=['#4a3b35','#a8835f'];
+$('g').style.setProperty('--a',c[0]);$('g').style.setProperty('--b',c[1]);
+$('info').textContent=[s.ch.split(/[：:]/)[0],s.place||''].join('　');
+if(s.b!==lastB){lastB=s.b;$('sc').innerHTML=back(b)}
+var k=JSON.stringify(s.p);if(k!==lastP){lastP=k;$('st').innerHTML=s.p.map(function(x){return'<div class="ch">'+art(x[0],x[1])+'<b>'+x[0]+'</b></div>'}).join('')}}
+var lastB,lastP;
+function P(d,f,e){return'<path d="'+d+'" fill="'+f+'" '+(e||'')+'/>'}
+function O(x,y,a,b,f){return'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"/>'}
+function Q(x,y,w,h,f){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"/>'}
+function L(d,c,w){return P(d,'none','stroke="'+c+'" stroke-width="'+(w||2)+'" stroke-linecap="round"')}
+function art(n,e){var c=C[n],eye={'澪':'#6b4330','阳菜':'#9a5a14','雪乃':'#3d6f9e','纱夜':'#7a4fb0'}[n]||'#444';
+var long=n=='澪'||n=='雪乃'||n=='纱夜',smile=/笑|开心|亮|柔和|温和|弯|释然/.test(e),wow=/惊|愣|僵/.test(e),sad=/无奈|叹|遗憾|皱|沉|鼓|嗔|挑眉|低落|复杂/.test(e);
+var o='<svg viewBox="0 0 160 260">';
+o+=long?P('M80 14C22 14 26 90 24 150L14 222Q42 236 56 205L104 205Q118 236 146 222L136 150C134 90 138 14 80 14Z',c):O(80,70,n=='阳菜'?56:46,n=='阳菜'?58:50,c);
+o+=Q(69,108,22,28,'#efcbb8')+P('M24 260Q28 150 68 132L80 150L92 132Q132 150 136 260Z',n=='木下'?'#4d5a52':'#f7f9fc')+P('M58 137L80 162L102 137L92 130L80 148L68 130Z','#2c4a70')+P('M80 156L70 182L80 176L90 182Z',n=='澪'?'#c84b55':n=='阳菜'?'#e8a22e':n=='雪乃'?'#4a78b0':'#8a62b8');
+o+=O(80,76,37,43,'#fbe3d3');
+var y=80;[63,97].forEach(function(x){if(/闭|眯|月牙/.test(e))o+=L('M'+(x-8)+' '+y+'q8 -8 16 0','#3a2a2a',3);else o+=O(x,y,7,/半月|垂/.test(e)?4:wow?11:9,eye)+O(x+2,y-3,2.4,2.4,'#fff')+L('M'+(x-9)+' '+(y-9)+'q9 -5 18 0','#3a2a2a',2.5)});
+o+=L(sad?'M55 65L71 61M89 61L105 65':'M55 63q8 -4 16 0M89 63q8 -4 16 0','#6a4a40');
+o+=wow?O(80,103,5,7,'#a8504c'):L(smile?'M70 100q10 10 20 0':sad?'M72 105q8 -4 16 0':'M73 102q7 3 14 0','#a8504c',2.5);
+if(/红|羞|鼓|赞/.test(e))o+=O(55,94,9,4,'#f0909055')+O(105,94,9,4,'#f0909055');
+o+=P('M41 78C32 26 62 24 82 24C112 24 130 40 119 82Q112 60 104 50Q100 66 92 68Q94 56 90 47Q76 68 58 70Q62 58 62 52Q48 62 41 78Z',c);
+if(n=='阳菜')o+=L('M62 142L76 196M98 142L84 196','#333',3)+Q(62,192,36,24,'#2b2f36')+O(80,204,8,8,'#9fc4d8');
+if(n=='澪')o+=O(110,48,7,7,'#e8c78a');
+return o+'</svg>'}
+function back(b){var night=/Night|Firework/i.test(b),o='<svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">',i;
+if(/Cinema|Room|Cafe|Library|Genkan|Classroom|Store|Shop_|Home|Bookstore|Office|Hallway|Corridor|Infirmary|Locker|Stationery/i.test(b)){
+o+=Q(0,0,400,800,night?'#2b2430':'#8a6f5c')+Q(40,120,320,230,night?'#1b2a50':'#b9def0')+L('M200 120V350M40 235H360','#5a4030',8)+Q(0,500,400,300,'#54392d');
+if(/Cinema/i.test(b))o+=P('M0 60Q60 200 20 500L0 500Z','#8c2f39')+P('M400 60Q340 200 380 500L400 500Z','#8c2f39');
+if(/Library|Store/i.test(b))for(i=0;i<24;i++)o+=Q(20+i*15,385+(i%3)*6,11,90-(i%3)*6,['#2c4a70','#a84b45','#c9a35c','#4d6b52'][i%4])}
+else{if(night)for(i=0;i<40;i++)o+=O(i*97%400,i*53%320,1.3,1.3,'#fff');
+o+=O(310,130,night?22:34,night?22:34,night?'#f4eecb':'#fff3c8');
+o+=Q(0,390,400,410,night?'#0c1b36':'#2f7f9f');for(i=0;i<9;i++)o+=L('M'+(i*83%340)+' '+(420+i*20)+'h50','#ffffff55');
+if(/Shrine|Festival/i.test(b)){o+=L('M60 500V250M340 500V250M30 250H370M50 290H350','#b23b34',16);for(i=0;i<6;i++)o+=O(80+i*48,325,15,20,'#ffb14a')}
+else if(/School|Rooftop/i.test(b)){o+=Q(30,230,340,270,'#d9d4c6');for(i=0;i<20;i++)o+=Q(52+i%5*62,255+(i/5|0)*55,40,32,'#5b86a8')}
+else if(/Street|Slope|Shopping|Alley/i.test(b))for(i=0;i<6;i++){o+=Q(i*68,260+i%3*45,62,300,['#8b6f66','#6f7f8a','#a08a6a'][i%3])+Q(i*68+12,300+i%3*45,38,30,'#ffe6a8')+Q(i*68,400,62,14,'#b84a45')}
+else if(/Station/i.test(b))o+=Q(0,330,400,90,'#d8b25a')+Q(30,345,340,34,'#ffe9b0')+Q(0,470,400,20,'#777');
+else o+=P('M330 390L338 250H356L364 390Z','#f4f4ee')+Q(336,232,22,18,'#ffd66b')+P('M0 390Q80 320 180 390Z','#28494a')+L('M0 540H400M30 540v60M110 540v60M190 540v60M270 540v60M350 540v60','#eef3f2',6);
+if(/Firework/i.test(b))[[100,150,'#ffd66b'],[260,240,'#ff8fa8']].forEach(function(f){for(i=0;i<16;i++){var a=i*Math.PI/8;o+=L('M'+(f[0]+20*Math.cos(a))+' '+(f[1]+20*Math.sin(a))+'L'+(f[0]+75*Math.cos(a))+' '+(f[1]+75*Math.sin(a)),f[2],3)}})}
+if(/Rain/i.test(b))for(i=0;i<60;i++)o+=L('M'+(i*71%400)+' '+(i*137%800)+'l-8 24','#cfe0ee88');
+return o+'</svg>'}
+var tm,at,full='',typing=false,mode='',snd=true,ac,step=0;
+function stop(){clearInterval(tm);clearTimeout(at);typing=false}
+function show(n,t){stop();$('nm').textContent=n;full=t;$('box').scrollTop=0;if(mode=='sk'){$('tx').textContent=t;after(70);return}
+var i=0;typing=true;$('tx').textContent='';tm=setInterval(function(){$('tx').textContent=full.slice(0,++i);if(i>=full.length){stop();after(900+full.length*60)}},28)}
+function after(ms){if(mode)at=setTimeout(next,mode=='sk'?70:ms)}
+function setMode(m){mode=m;clearTimeout(at);$('au').className=m=='au'?'on':'';$('sk').className=m=='sk'?'on':'';if(m&&!typing&&$('ov').style.display!='flex')next()}
+function tap(){audio();beep(660,.05,.04);if(mode)return setMode('');if(typing){stop();$('tx').textContent=full}else next()}
+function beep(f,d,v,w){if(!snd||!ac)return;var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type=w||'sine';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d)}
+function audio(){try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();setInterval(music,480)}if(ac.state=='suspended')ac.resume()}catch(e){}}
+function music(){if(document.hidden)return;var b=s.b||'',n=/Night|Evening|Rain|Sunset|Dusk/.test(b),sc=n?[220,262,294,330,392,440]:[262,294,330,392,440,523],seq=[0,2,4,3,1,3,5,4,2,0,3,1];
+if(!n||step%2==0)beep(sc[seq[step%12]],1.4,.035,'triangle');if(step%8==0)beep(sc[(step/8)%3]/2,3,.05);step++}
+function next(){
+while(s.i<D.length){var x=D[s.i],t=x[0],g=t=='h'||t=='end'||t=='start'?null:x[3];
+if(t=='start'){s.i++;continue}
+if(t=='end'){stop();setMode('');var k=x[1];
+if(k=='0'){var p=route();if(p!='5'){s.i=at_(p);s.r=p;continue}show('','普通日常结局。可以从章节选择回到第十一章，走向别的人。')}
+else if(k=='X'){unlock('T');show('','隐藏线完结。菜单里已开启「真结局」。')}
+else if(k=='T')show('','《明天，请不要忘记我》全篇完。');
+else{unlock('X');show('',R[k]+'线・'+ending()+' 结局达成。菜单里已开启「隐藏线」。')}
+return}
+if(!pass(g)){s.i++;continue}
+if(t=='c'){scene();return choose(x)}
+s.i++;
+if(t=='h'){s.ch=x[1];s.p=[];for(var j=1;j<5;j++)if(x[1].indexOf(R[j]+'线')==0)s.r=String(j);scene();show('',x[1]);return save()}
+if(t=='b'){s.b=x[1];s.place=x[2];s.p=[]}
+else if(t=='t'){scene();show('',x[1]);return save()}
+else if(t=='v'){x[1].forEach(function(e){s.v[e[0]+e[1]]=val(e[0],e[1])+e[2]})}
+else if(t=='p'){x[1].forEach(function(w){s.p=s.p.filter(function(y){return y[0]!=w});if(x[2]!='退场')s.p.push([w,x[2]])});s.p=s.p.slice(-4)}
+else{scene();var n=t=='s'?x[1]:'',m=t=='s'?x[2]:x[1];show(n,m);log.push((n?n+'：':'')+m);return save()}}
+}
+function panel(h){stop();setMode('');$('ov').innerHTML=h.map(function(a,j){return a[1]?'<button data-j="'+j+'">'+a[0]+'</button>':a[0]}).join('');$('ov').style.display='flex';$('ov').scrollTop=0;
+[].forEach.call($('ov').querySelectorAll('button'),function(b){b.onclick=function(){$('ov').style.display='none';h[b.getAttribute('data-j')][1]()}})}
+function choose(x){panel(x[2].map(function(o,j){return[o,function(){s.c[x[1]]='ABCDE'[j];s.i++;next()}]}))}
+function menu(){var o=load(),a=[['<h1>明天，请不要忘记我</h1>']];
+if(o&&o.i)a.push(['继续游戏',function(){audio();s=o;var j=s.i;if(j<D.length&&D[j][0]!='c')s.i=Math.max(0,j-1);next()}]);
+a.push(['从头开始',function(){audio();s=fresh();log=[];next()}]);
+(D.map(function(x,j){return x[0]=='h'?j:-1}).filter(function(j){return j>0})).length&&a.push(['章节选择',function(){panel(D.map(function(x,j){return x[0]=='h'&&!/^(隐藏线|真结局)/.test(x[1])?[x[1],function(){var keep=o||fresh();s=fresh();s.c=keep.c;s.v=keep.v;s.i=j;next()}]:null}).filter(Boolean))}]);
+var u=un();[['X','隐藏线'],['T','真结局']].forEach(function(e){if(u[e[0]])a.push([e[1],function(){audio();var keep=o||fresh();s=fresh();s.c=keep.c;s.v=keep.v;s.i=at_(e[0]);next()}])});
+panel(a)}
+$('box').onclick=tap;$('st').onclick=tap;$('box').onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();tap()}};
+$('au').onclick=function(){audio();setMode(mode=='au'?'':'au')};$('sk').onclick=function(){audio();setMode(mode=='sk'?'':'sk')};
+$('snd').onclick=function(){snd=!snd;audio();this.textContent=snd?'声音开':'声音关'};
+$('mn').onclick=function(){menu()};
+$('lg').onclick=function(){var d=document.createElement('div');d.textContent=log.slice(-30).join('\n\n');panel([['关闭',function(){}],['<div style="white-space:pre-wrap">'+d.innerHTML+'</div>']])};
+s=fresh();menu();
+</script></body></html>
